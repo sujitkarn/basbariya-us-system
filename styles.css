@@ -275,3 +275,19 @@ body {
   .app-header { padding: 10px 12px; }
   .container { padding: 12px; }
 }
+
+/* ===== Letterhead same-to-same as official pad ===== */
+.letter-paper{padding:28px 42px;font-family:'Noto Sans Devanagari',serif}
+.lh{color:#d84a5f;position:relative;border-top:1.5px solid #e88a97;padding-top:14px;margin-bottom:10px}
+.lh:before{content:"";position:absolute;top:3px;left:0;right:0;border-top:1px solid #f0b3bc}
+.lh-main{display:flex;align-items:center;gap:10px}
+.lh-emblem{width:145px;flex:0 0 145px;filter:sepia(1) saturate(3) hue-rotate(-45deg) opacity(.75)}
+.lh-center{flex:1;text-align:center;line-height:1.25}
+.lh-1{font-size:28px;font-weight:600}
+.lh-2{font-size:38px;font-weight:700;white-space:nowrap}
+.lh-2 span{text-decoration:underline wavy #d84a5f 1.5px;text-underline-offset:7px}
+.lh-3{font-size:20px;font-weight:600;margin-top:8px}
+.lh-4{font-size:18px}.lh-5{font-size:15px}
+.lh-meta{display:flex;justify-content:space-between;color:#d84a5f;font-size:18px;margin-top:18px;border-bottom:1.5px solid #e88a97;padding-bottom:8px}
+@media(max-width:768px){.lh-2{font-size:24px;white-space:normal}.lh-1{font-size:20px}.lh-emblem{width:85px;flex-basis:85px}}
+@media print{.lh,.lh-meta{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
