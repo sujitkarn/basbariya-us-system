@@ -150,27 +150,17 @@ function generateForm(type) {
   const bsDate = `२०८३/${String(today.getMonth()+1).padStart(2,'०')}/${String(today.getDate()).padStart(2,'०')}`; // approximate
 
   const commonHeader = `
-    <div class="letter-header">
-      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Emblem_of_Nepal.svg/80px-Emblem_of_Nepal.svg.png" class="emblem-sm" alt="Emblem">
-      <h3>नेपाल सरकार</h3>
-      <h3>बसबरिया गाउँपालिका</h3>
-      <p>गाउँ कार्यपालिकाको कार्यालय</p>
-      <p>भवानीपुर, सर्लाही | मधेश प्रदेश</p>
-    </div>
-  `;
-
+    <div class="lh"><div class="lh-main">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Emblem_of_Nepal.svg/200px-Emblem_of_Nepal.svg.png" class="lh-emblem" alt="Emblem">
+      <div class="lh-center">
+        <div class="lh-1">बसबरिया गाउँपालिका</div>
+        <div class="lh-2"><span>गाउँ</span> <span>कार्यपालिकाको</span> <span>कार्यालय</span></div>
+        <div class="lh-3">भवानीपुर, सर्लाही</div><div class="lh-4">मधेश प्रदेश</div><div class="lh-5">स्था.:-२०७४</div>
+      </div><div style="width:145px" class="lh-spacer"></div>
+    </div></div>`;
   const meta = `
-    <div class="letter-meta">
-      <div>
-        <div>पत्र संख्या: २०८३/८४</div>
-        <div>चलानी नं.: <span class="editable">........</span></div>
-      </div>
-      <div class="right">
-        <div>मिति: <span class="editable">${bsDate}</span></div>
-      </div>
-    </div>
-  `;
-
+    <div class="lh-meta"><div>प.सं.- <span class="editable">२०८२।०८३</span><br>च.नं.- <span class="editable"></span></div>
+    <div>मिति : <span class="editable">२०८२।११।०४</span></div></div>`;
   switch(type) {
     case 'notice':
       return commonHeader + meta + `
@@ -503,6 +493,27 @@ function generateForm(type) {
           <div class="sig-block"><div class="line">अध्यक्ष</div></div>
         </div>
       `;
+
+
+    case 'tippani-final':
+      return commonHeader + meta + `
+        <div class="letter-subject" style="text-align:center">विषय : अन्तिम बिल भुक्तानी निकासा बारे ।</div>
+        <div class="letter-body"><p>श्रीमान्</p>
+        <p>आ.व. <span class="editable">२०८३/८४</span> को बसबरिया गाउँपालिकाबाट स्वीकृत <span class="editable">गा.पा. स्तरीय/उपाध्यक्ष स्तरीय/ ... नं. स्तरीय</span> योजना अन्तर्गत वडा नं. <span class="editable">${p.ward}</span> मा <span class="editable">${p.name}</span> कार्यको लागि रु. <span class="editable">${p.cost||'............................'}</span>।- ल.ई. तयार भइ यस कार्यालय र निर्माण व्यवसायी बिच सम्झौता भई मिति <span class="editable">..................</span> गते सम्म कार्य सम्पन्न गर्ने गरि कायदिश दिएको देखिन्छ, हाल प्राविधिक मूल्यांकन मिति <span class="editable">....................</span> गते पेश हुन आएकोले उक्त बिल मध्ये निम्नानुसार कर कट्टा गरि बाँकी रकम प्राविधिक मूल्यांकन बमोजिम रु. <span class="editable">.............................</span> तथा अनुगमन समितिहरुको प्रतिवेदन र निर्माण व्यवसायीको निकासा माग निवेदन तथा तोकादेश बमोजिम निर्माण व्यवसायीको नाममा रहेको खातामा रकम भुक्तानीको लागि निर्णायार्थ यो टिप्पणी पेश गरेको छु ।</p>
+        <table class="table-form"><tr><th>विवरण</th><th>रकम रु.</th></tr>
+        <tr><td>प्राविधिक मूल्यांकन रकम</td><td><span class="editable">........</span></td></tr>
+        <tr><td>कट्टा: कर / धरौटी / अन्य</td><td><span class="editable">........</span></td></tr>
+        <tr><td><strong>भुक्तानी दिने बाँकी रकम</strong></td><td><span class="editable">........</span></td></tr></table></div>
+        <div class="signature-area"><div class="sig-block"><div class="line">पेश गर्ने</div></div><div class="sig-block"><div class="line">सिफारिस गर्ने</div></div><div class="sig-block"><div class="line">स्वीकृत गर्ने</div></div></div>`;
+
+    case 'gathan-patra':
+      return commonHeader + meta + `
+        <div class="letter-body"><p>श्री वडा समितिको कार्यालय<br>बसबरिया वडा नं. <span class="editable">२ र ३</span></p></div>
+        <div class="letter-subject" style="text-align:center">विषय: उपभोक्ता समिति गठन गरी जानकारी पठाउने सम्बन्धमा ।</div>
+        <div class="letter-body">
+        <p>उपरोक्त सम्बन्धमा आ.व. <span class="editable">${p.year}</span> को <span class="editable">संघीय सशर्त अनुदान / पालिका स्तरीय / उपाध्यक्ष स्तरीय / ...... नं. वडा स्तरीय</span> बाट स्वीकृत वार्षिक कार्यक्रम अनुसार <span class="editable">${p.name}</span> निर्माणको लागि रु. <span class="editable">${p.cost||'..............'}</span> विनियोजन भएकोमा प्राविधिकले तयार गरेको लागत इस्टिमेटको आधारमा उक्त कार्य संचालन गर्नको लागि यस बसबरिया गाउँपालिकाले स्वीकृत गरेको “स्थानीय तहको उपभोक्ता समिति गठन, परिचालन तथा व्यवस्थापन सम्बन्धि कार्यविधि २०७४” को परिच्छेद-२ तथा उपभोक्ता समिति दर्ता सम्बन्धी कार्यविधि, २०८३ बमोजिम यो पत्रको मितिले ७ (सात) दिन भित्र उपभोक्ता समिति गठन गरी सो को जानकारी गाउँ कार्यपालिकाको कार्यालयमा पठाइदिनु हुन अनुरोध गरिन्छ ।</p>
+        <p style="margin-top:30px"><strong>बोधार्थ:</strong><br>श्री गाउँ कार्यपालिकाका सदस्यहरु, गाउँ कार्यपालिकाको कार्यालय ।<br>श्री सूचना प्रविधि शाखा, वेबसाइटमा अपलोड गरीदिनु हुन ।</p></div>
+        <div class="signature-area"><div></div><div class="sig-block"><div class="line">प्रमुख प्रशासकीय अधिकृत</div></div></div>`;
 
     default:
       return '<p>फर्म लोड हुँदैछ...</p>';
